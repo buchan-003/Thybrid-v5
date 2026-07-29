@@ -1,0 +1,49 @@
+
+    <html>
+      <head>
+        <link href="https://unpkg.com/video.js/dist/video-js.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/videojs-http-source-selector@1.1.6/dist/videojs-http-source-selector.min.css" rel="stylesheet">
+        <style>
+          .video-js-size{
+            width:100%; 
+            height:100%;
+          }
+          .video-js {
+            background: #000000
+          }
+          .vjs-poster{
+            background: center !important;
+          }
+          body{
+            margin: 0
+          }
+        </style>
+      </head>
+      
+      <body>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/video.js/7.11.4/video.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-contrib-quality-levels/2.0.9/videojs-contrib-quality-levels.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/videojs-http-source-selector@1.1.6/dist/videojs-http-source-selector.min.js"></script>
+
+        <video-js id="imagekit-video" class="video-js vjs-default-skin video-js-size" controls poster="" data-setup="{}" playsinline data-vjs-player>
+          <source
+            src="https://ik.imagekit.io/d9n0se75g/video-output-7BF29C44-C4AE-4F92-B220-7E1DB1D3D2DD-1.mp4?"
+            type="video/mp4">
+          </source>
+        </video-js>
+        <script>
+          var options = {
+            autoplay: true,
+            muted: true, //for autoplay
+            controls: false,
+            loop : true,
+            plugins: {
+              httpSourceSelector: {
+                default: "auto",
+              },
+            },
+          };
+          var player = videojs("imagekit-video", options)
+        </script>
+      </body>
+    </html>
